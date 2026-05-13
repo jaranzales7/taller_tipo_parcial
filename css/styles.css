@@ -1,0 +1,69 @@
+/* Estilos Generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+h1, h2 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Contenedor de la Tabla */
+.table-responsive {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Requerimiento: que se pueda desplazar si es muy grande */
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+/* Personalización de la Tabla */
+.table thead {
+    background-color: #34495e;
+    color: white;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f4f7;
+    transition: 0.3s;
+}
+
+/* Estilo para el Total de la Nómina */
+#totalNomina {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: 1px solid #c3e6cb;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Ajustes de los Botones */
+.btn-primary {
+    background-color: #2980b9;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #1f6391;
+}
+
+.btn-warning {
+    color: #fff;
+}
+
+/* Espaciado de formularios en el Modal */
+.modal-body label {
+    font-weight: 500;
+    margin-top: 10px;
+    color: #555;
+}
+
+.form-control:focus {
+    border-color: #2980b9;
+    box-shadow: 0 0 0 0.2rem rgba(41, 128, 185, 0.25);
+}

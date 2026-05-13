@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Drapps.co - Gestión de Empleados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Sistema para administrar empleados en Drapps</h2>
+        
+        <div class="d-flex justify-content-between mb-3">
+            <button class="btn btn-primary" onclick="modoAgregar()" data-bs-toggle="modal" data-bs-target="#empleadoModal">
+                Agregar Empleado
+            </button>
+            <div class="h4 text-success" id="totalNomina">Total Nómina: $0</div>
+        </div>
+
+        <div class="table-responsive shadow-sm bg-white p-3 rounded" style="overflow: auto;">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>No.</th>
+                        <th>CC</th>
+                        <th>Nombres</th>
+                        <th>Sueldo Total</th>
+                        <th>Tipo</th>
+                        <th>Bonif.</th>
+                        <th colspan="2">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaEmpleados"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal fade" id="empleadoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="tituloModal">Agregar Empleado</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="formEmpleado">
+                        <input type="text" id="ccId" class="form-control mb-2" placeholder="Cédula (CC)">
+                        <input type="text" id="nombreId" class="form-control mb-2" placeholder="Nombres Completos">
+                        <input type="text" id="direccionId" class="form-control mb-2" placeholder="Dirección">
+                        <input type="email" id="emailId" class="form-control mb-2" placeholder="Email">
+                        <input type="number" id="telefonoId" class="form-control mb-2" placeholder="Teléfono">
+                        <input type="number" id="sueldoId" class="form-control mb-2" placeholder="Sueldo Base">
+                        <select id="tipoEmpleadoId" class="form-select mb-2">
+                            <option value="Fijo">Fijo</option>
+                            <option value="Contrato">Contrato</option>
+                        </select>
+                        <input type="number" id="tiempoContratoId" class="form-control mb-2 d-none" placeholder="Tiempo Contrato (meses)">
+                        <select id="bonificacionId" class="form-select mb-2">
+                            <option value="A">Tipo A (10%)</option>
+                            <option value="B">Tipo B (15%)</option>
+                            <option value="C">Tipo C (20%)</option>
+                        </select>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btnAgregar" class="btn btn-success" onclick="crearEmpleado()">Guardar</button>
+                    <button type="button" id="btnActualizar" class="btn btn-warning" style="display:none" onclick="guardarActualizacion()">Actualizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="model/Empleado.js"></script>
+    <script src="model/Contrato.js"></script>
+    <script src="controller/main.js"></script>
+</body>
+</html>
